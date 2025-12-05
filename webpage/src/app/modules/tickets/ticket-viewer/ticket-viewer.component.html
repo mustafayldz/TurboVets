@@ -1,0 +1,25 @@
+<div class="flex gap-2 mb-4">
+    <button (click)="filter('Open')" class="px-3 py-1 bg-blue-500 text-white rounded">Open</button>
+    <button (click)="filter('In Progress')" class="px-3 py-1 bg-yellow-500 text-white rounded">In Progress</button>
+    <button (click)="filter('Closed')" class="px-3 py-1 bg-green-500 text-white rounded">Closed</button>
+    <button (click)="filter('All')" class="px-3 py-1 bg-gray-700 text-white rounded">All</button>
+</div>
+
+<table class="min-w-full bg-white">
+    <thead>
+        <tr class="border-b">
+            <th class="p-2 text-left">ID</th>
+            <th class="p-2 text-left">Subject</th>
+            <th class="p-2 text-left">Status</th>
+            <th class="p-2 text-left">Created At</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr *ngFor="let t of filteredTickets" class="border-b hover:bg-gray-100">
+            <td class="p-2">{{ t.id }}</td>
+            <td class="p-2">{{ t.subject }}</td>
+            <td class="p-2">{{ t.status }}</td>
+            <td class="p-2">{{ t.createdAt }}</td>
+        </tr>
+    </tbody>
+</table>
